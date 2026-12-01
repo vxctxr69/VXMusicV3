@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "921793766212",
+    "project_id": "vx-music-v3",
+    "storage_bucket": "vx-music-v3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:921793766212:android:eb8de11657f77750b5ed11",
+        "android_client_info": {
+          "package_name": "com.example.vxmusic"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA98_GTqneeuynDuJCxtT0j10XDAiZHB9w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

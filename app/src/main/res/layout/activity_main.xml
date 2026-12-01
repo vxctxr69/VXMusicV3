@@ -20,6 +20,16 @@
         android:layout_marginBottom="8dp" />
 
     <TextView
+        android:id="@+id/tvSaludo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="¡Hola!"
+        android:textSize="16sp"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="TU MÚSICA, TU ESTILO"
@@ -106,6 +116,17 @@
         android:backgroundTint="#30243F"
         android:padding="12dp"
         android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnCerrarSesion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CERRAR SESIÓN"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#5A3D70"
+        android:layout_marginTop="20dp"
+        android:padding="12dp" />
 
 </LinearLayout>
 

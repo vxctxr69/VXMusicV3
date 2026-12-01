@@ -7,11 +7,34 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        val tvSaludo = findViewById<TextView>(R.id.tvSaludo)
+        val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
+        val auth = FirebaseAuth.getInstance()
+        val db = FirebaseFirestore.getInstance()
+
+        val usuario = auth.currentUser
+
+        if (usuario != null) {
+
+            db.collection("usuarios")
+                .document(usuario.uid)
+                .get()
+                .addOnSuccessListener { documento ->
+
+                    if (documento.exists()) {
+                        val nombre = documento.getString("nombre")
+
+                        tvSaludo.text = "¡Hola, $nombre!"
+                    }
+                }
+        }
 
         val titulo = findViewById<TextView>(R.id.titulo)
 
@@ -62,6 +85,14 @@ class MainActivity : AppCompatActivity() {
 
         btnFavoritos.setOnClickListener {
             val intent = Intent(this, FavoritosActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnCerrarSesion.setOnClickListener {
+            auth.signOut()
+
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
         }
     }
