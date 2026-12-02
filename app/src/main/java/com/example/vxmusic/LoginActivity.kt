@@ -11,6 +11,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthException
+import com.google.firebase.FirebaseNetworkException
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var etCorreo: EditText
@@ -92,11 +94,29 @@ class LoginActivity : AppCompatActivity() {
                     progressBarLogin.visibility = View.GONE
                     btnIniciarSesion.isEnabled = true
 
-                    Toast.makeText(
-                        this,
-                        "Correo o contraseña incorrectos",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    val mensaje = when (val error = tarea.exception) {
+
+                        is FirebaseNetworkException ->
+                            "No hay conexión a Internet. Comprueba tu conexión"
+
+                        is FirebaseAuthException -> when (error.errorCode) {
+                            "ERROR_INVALID_CREDENTIAL",
+                            "ERROR_WRONG_PASSWORD",
+                            "ERROR_USER_NOT_FOUND" ->
+                                "Correo o contraseña incorrectos"
+
+                            "ERROR_TOO_MANY_REQUESTS" ->
+                                "Demasiados intentos. Prueba más tarde"
+
+                            else ->
+                                "No se pudo iniciar sesión. Inténtalo de nuevo"
+                        }
+
+                        else ->
+                            "Ha ocurrido un error inesperado"
+                    }
+
+                    Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
                 }
             }
     }
